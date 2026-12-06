@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><small>Jumlah Judul Buku</small><b>{{ jml_buku }}</b></div>
+<div class="card"><small>Jumlah Anggota</small><b>{{ jml_anggota }}</b></div>
+<div class="card"><small>Sedang Dipinjam</small><b class="keluar">{{ dipinjam }}</b></div>
+<div class="card"><small>Total Peminjaman</small><b>{{ total }}</b></div>
+</div>
+<div class="bar"><h3>Peminjaman Terbaru</h3><a class="btn sec" href="{{ url_for('peminjaman') }}">Lihat semua</a></div>
+<div class="table-wrap"><table><tr><th>Tanggal</th><th>Buku</th><th>Peminjam</th><th>Status</th></tr>
+{% for p in terbaru %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') }}</td><td>{{ p.buku.judul }}</td><td>{{ p.anggota.nama }}</td>
+<td class="{{ 'keluar' if p.status=='dipinjam' else 'masuk' }}">{{ p.status|capitalize }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Belum ada peminjaman.</td></tr>{% endfor %}</table></div>
+{% endblock %}

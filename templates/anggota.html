@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><h2>Data Anggota</h2>{% if role == 'admin' %}<a class="btn" href="{{ url_for('anggota_tambah') }}">+ Tambah</a>{% endif %}</div>
+<div class="table-wrap"><table><tr><th>Nama</th><th>NIM</th>{% if role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for a in data %}<tr><td>{{ a.nama }}</td><td>{{ a.nim }}</td>
+{% if role == 'admin' %}<td><a class="btn sm" href="{{ url_for('anggota_edit', id=a.id) }}">Ubah</a>
+<form class="inline" method="post" action="{{ url_for('anggota_hapus', id=a.id) }}" onsubmit="return confirm('Hapus anggota ini?')"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn red sm">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="3" class="muted">Belum ada anggota.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ judul }}</h2>
+<form method="post" class="box"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label>Nama</label><input name="nama" value="{{ a.nama if a else '' }}" required>
+<label>NIM</label><input name="nim" value="{{ a.nim if a else '' }}" required>
+<p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('anggota') }}">Batal</a></p></form>
+{% endblock %}

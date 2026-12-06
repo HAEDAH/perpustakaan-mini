@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: perpus
+      POSTGRES_PASSWORD: perpus123
+      POSTGRES_DB: perpusdb
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  web:
+    build: .
+    ports:
+      - "80:8000"
+    environment:
+      DATABASE_URL: postgresql://perpus:perpus123@db:5432/perpusdb
+      SECRET_KEY: ganti-dengan-teks-acak
+      ADMIN_PASSWORD: admin123
+    depends_on:
+      - db
+    restart: unless-stopped
+volumes:
+  dbdata:

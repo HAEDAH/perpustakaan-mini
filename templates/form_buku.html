@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ judul }}</h2>
+<form method="post" class="box"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label>Judul</label><input name="judul" value="{{ b.judul or '' }}" required>
+<label>Penulis</label><input name="penulis" value="{{ b.penulis or '' }}" required>
+<label>Tahun Terbit</label><input type="number" name="tahun" value="{{ b.tahun or '' }}" required>
+<label>Stok</label><input type="number" name="stok" min="0" value="{{ b.stok if b.stok is not none else 1 }}" required>
+<p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('buku') }}">Batal</a></p></form>
+{% endblock %}

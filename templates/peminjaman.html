@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><h2>Data Peminjaman</h2>
+<div><a class="btn sec" href="{{ url_for('peminjaman_export') }}">Unduh CSV</a>
+{% if role == 'admin' %}<a class="btn" href="{{ url_for('peminjaman_tambah') }}">+ Pinjam Buku</a>{% endif %}</div></div>
+<p>Filter: <a href="{{ url_for('peminjaman') }}">Semua</a> | <a href="{{ url_for('peminjaman', status='dipinjam') }}">Dipinjam</a> | <a href="{{ url_for('peminjaman', status='kembali') }}">Dikembalikan</a></p>
+<div class="table-wrap"><table><tr><th>Tgl Pinjam</th><th>Buku</th><th>Peminjam</th><th>Status</th><th>Tgl Kembali</th>{% if role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for p in data %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') }}</td><td>{{ p.buku.judul }}</td><td>{{ p.anggota.nama }}</td>
+<td class="{{ 'keluar' if p.status=='dipinjam' else 'masuk' }}">{{ p.status|capitalize }}</td>
+<td>{{ p.tgl_kembali.strftime('%d-%m-%Y') if p.tgl_kembali else '-' }}</td>
+{% if role == 'admin' %}<td>{% if p.status == 'dipinjam' %}<form class="inline" method="post" action="{{ url_for('peminjaman_kembali', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn sm">Kembalikan</button></form>{% else %}-{% endif %}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="6" class="muted">Belum ada data.</td></tr>{% endfor %}</table></div>
+{% endblock %}
