@@ -3,15 +3,27 @@
 <title>{% block title %}Perpustakaan Mini{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body>
-{% if nama_user %}
-<nav><span class="brand">📚 Perpustakaan</span>
+<nav><a class="brand" href="{{ url_for('beranda') }}">📚 Perpustakaan</a>
+<a href="{{ url_for('beranda') }}">Beranda</a>
+{% if nama_user and role == 'admin' %}
 <a href="{{ url_for('dashboard') }}">Dashboard</a>
 <a href="{{ url_for('buku') }}">Buku</a>
-<a href="{{ url_for('peminjaman') }}">Peminjaman</a>
-<a href="{{ url_for('anggota') }}">Anggota</a>
+<a href="{{ url_for('peminjaman') }}">Peminjaman{% if jml_pengajuan %}<span class="badge">{{ jml_pengajuan }}</span>{% endif %}</a>
+<a href="{{ url_for('anggota') }}">Anggota{% if jml_akun_baru %}<span class="badge">{{ jml_akun_baru }}</span>{% endif %}</a>
+{% elif nama_user %}
+<a href="{{ url_for('buku') }}">Buku</a>
+<a href="{{ url_for('dashboard') }}">Akun Saya</a>
+<a href="{{ url_for('peminjaman') }}">Peminjaman Saya</a>
+{% endif %}
+{% if nama_user %}
+<a href="{{ url_for('notifikasi') }}" title="Notifikasi">🔔{% if jml_notif %}<span class="badge">{{ jml_notif }}</span>{% endif %}</a>
 <span>{{ nama_user }} ({{ role }})</span>
 <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button>Keluar</button></form>
-</nav>{% endif %}
+{% else %}
+<a href="{{ url_for('daftar') }}">Daftar</a>
+<a class="btn-nav" href="{{ url_for('login') }}">Masuk</a>
+{% endif %}
+</nav>
 <main>
 {% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}

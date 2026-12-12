@@ -1,4 +1,4 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f2937}
+html{overflow-y:scroll}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f2937}
 nav{background:#1e40af;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 24px}
 nav a{color:#dbeafe;text-decoration:none}nav a:hover{color:#fff}nav .brand{font-weight:700;color:#fff;margin-right:auto}
 nav form{display:inline}nav button{background:#fff;color:#1e40af;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
@@ -19,3 +19,34 @@ input,select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:6px;f
 .flash{padding:10px 14px;border-radius:6px;margin-bottom:12px}.flash.ok{background:#dcfce7;color:#166534}.flash.error{background:#fee2e2;color:#991b1b}
 .login{max-width:360px;margin:80px auto}.login h1{text-align:center;font-size:1.4rem}
 .inline{display:inline}.muted{color:#6b7280;font-size:.85rem}
+textarea{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:6px;font:inherit}
+nav .btn-nav{background:#fff;color:#1e40af;border-radius:6px;padding:6px 14px;font-weight:600}
+nav .badge{background:#dc2626;color:#fff;border-radius:999px;font-size:.7rem;padding:1px 6px;margin-left:3px;vertical-align:top}
+/* beranda */
+.hero{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-radius:14px;padding:32px 24px;margin-bottom:24px;text-align:center}
+.hero h1{margin:0 0 6px}.hero p{margin:0 0 16px;color:#dbeafe}
+.hero .cari{display:flex;gap:8px;max-width:520px;margin:0 auto}.hero .cari input{flex:1}.hero .cari .btn{background:#0f172a}
+.hero .kategori{margin:16px 0 0}.chip{display:inline-block;background:#ffffff26;color:#fff;border-radius:999px;padding:4px 12px;margin:3px;text-decoration:none;font-size:.85rem}
+.chip.on{background:#fff;color:#1e40af;font-weight:600}
+.rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+.kartu-buku{background:#fff;border-radius:10px;box-shadow:0 1px 3px #0001;text-decoration:none;color:inherit;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.kartu-buku:hover{transform:translateY(-3px);box-shadow:0 6px 14px #0002}
+.kartu-buku .info{padding:10px 12px;display:flex;flex-direction:column;gap:3px}.kartu-buku .info b{font-size:.92rem;line-height:1.25}
+em.ada{color:#15803d;font-size:.8rem;font-style:normal}em.habis{color:#b91c1c;font-size:.8rem;font-style:normal}
+/* sampul */
+.sampul{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#e5e7eb}
+.sampul.auto{display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px;color:#fff;overflow:hidden}
+.sampul.auto span{font-weight:700;font-size:1rem;line-height:1.25}.sampul.auto small{opacity:.85;font-size:.75rem}
+.sampul.c0{background:linear-gradient(160deg,#1e40af,#60a5fa)}.sampul.c1{background:linear-gradient(160deg,#047857,#34d399)}
+.sampul.c2{background:linear-gradient(160deg,#b45309,#fbbf24)}.sampul.c3{background:linear-gradient(160deg,#9d174d,#f472b6)}
+.sampul.c4{background:linear-gradient(160deg,#5b21b6,#a78bfa)}.sampul.c5{background:linear-gradient(160deg,#0f172a,#64748b)}
+.sampul.mini{width:44px;border-radius:4px}.sampul.mini.auto{padding:3px;font-size:0}.sampul.mini.auto span,.sampul.mini.auto small{display:none}
+.sampul.besar{width:260px;border-radius:10px;box-shadow:0 6px 18px #0003}
+.detail{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}.detail>div{flex:1;min-width:260px}.detail h1{margin-top:0}
+.info-tabel{box-shadow:none;margin-bottom:12px}.info-tabel th{background:none;width:150px}
+/* notifikasi */
+.notif{padding:12px 14px;border-radius:8px;margin-bottom:10px;border-left:5px solid}
+.notif.dekat{background:#fef9c3;border-color:#eab308;color:#713f12}.notif.hari_ini{background:#ffedd5;border-color:#f97316;color:#7c2d12}
+.notif.telat{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.detail>.besar{flex:none}
+.chip2{display:inline-block;background:#e0e7ff;color:#1e40af;border-radius:999px;padding:3px 12px;margin:2px;text-decoration:none;font-size:.85rem}.chip2.on{background:#1e40af;color:#fff}

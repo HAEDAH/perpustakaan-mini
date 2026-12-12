@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_sampul.html" import kartu %}
+{% block title %}Perpustakaan Mini - Beranda{% endblock %}
+{% block content %}
+<section class="hero"><h1>Temukan buku favoritmu</h1>
+<p>Lihat rekomendasi buku, cek ketersediaannya, lalu ajukan peminjaman.</p>
+{% if nama_user %}<form method="get" action="{{ url_for('buku') }}" class="cari"><input name="q" placeholder="Cari judul atau penulis..."><button class="btn">Cari</button></form>
+{% endif %}
+</section>
+
+<div class="bar"><h2>Rekomendasi Buku</h2>{% if nama_user %}<a class="btn" href="{{ url_for('buku') }}">Lihat semua buku ({{ total }})</a>{% endif %}</div>
+<div class="rak">{% for b in rekomendasi %}{{ kartu(b) }}{% else %}<p class="muted">Belum ada buku.</p>{% endfor %}</div>
+{% if not nama_user %}<p class="muted">Masuk atau daftar lewat menu di bagian atas untuk melihat seluruh koleksi dan mengajukan peminjaman.</p>{% endif %}
+{% endblock %}

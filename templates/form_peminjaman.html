@@ -5,5 +5,8 @@
 {% for b in bukus %}<option value="{{ b.id }}">{{ b.judul }} (stok {{ b.stok }})</option>{% endfor %}</select>
 <label>Anggota</label><select name="anggota_id" required><option value="">- pilih anggota -</option>
 {% for a in anggota %}<option value="{{ a.id }}">{{ a.nama }} - {{ a.nim }}</option>{% endfor %}</select>
+<label>Tanggal pinjam</label><input type="date" name="tgl_pinjam" value="{{ hari_ini }}" max="{{ hari_ini }}" required>
+<label>Lama pinjam (hari)</label><input type="number" name="lama" min="1" max="60" value="{{ lama_default }}" required>
+<p class="muted">Denda keterlambatan {{ denda_per_hari|rupiah }} per hari.</p>
 <p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('peminjaman') }}">Batal</a></p></form>
 {% endblock %}

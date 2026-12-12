@@ -5,7 +5,20 @@
 <div class="card"><small>Jumlah Anggota</small><b>{{ jml_anggota }}</b></div>
 <div class="card"><small>Sedang Dipinjam</small><b class="keluar">{{ dipinjam }}</b></div>
 <div class="card"><small>Total Peminjaman</small><b>{{ total }}</b></div>
+<div class="card"><small>Terlambat</small><b class="keluar">{{ jml_telat }}</b></div>
+<div class="card"><small>Denda Sementara</small><b class="keluar">{{ denda_berjalan|rupiah }}</b></div>
+<div class="card"><small>Pengajuan Menunggu</small><b>{{ menunggu }}</b>{% if menunggu %}<a href="{{ url_for('peminjaman', status='diajukan') }}">Proses sekarang</a>{% endif %}</div>
+<div class="card"><small>Pendaftaran Menunggu</small><b>{{ akun_baru }}</b>{% if akun_baru %}<a href="{{ url_for('anggota') }}">Proses sekarang</a>{% endif %}</div>
 </div>
+{% if notif %}
+<div class="bar"><h3>Pengingat Pengembalian</h3><a class="btn sec" href="{{ url_for('notifikasi') }}">Lihat semua</a></div>
+{% for n in notif %}{% set p = n.p %}
+<div class="notif {{ n.jenis }}">
+{% if n.jenis == 'telat' %}<b>Terlambat {{ -n.sisa }} hari</b> - denda {{ p.denda_total|rupiah }}
+{% elif n.jenis == 'hari_ini' %}<b>Jatuh tempo hari ini</b>
+{% else %}<b>Jatuh tempo {{ n.sisa }} hari lagi</b>{% endif %}
+&middot; {{ p.anggota.nama }} - <i>{{ p.buku.judul }}</i></div>{% endfor %}
+{% endif %}
 <div class="bar"><h3>Peminjaman Terbaru</h3><a class="btn sec" href="{{ url_for('peminjaman') }}">Lihat semua</a></div>
 <div class="table-wrap"><table><tr><th>Tanggal</th><th>Buku</th><th>Peminjam</th><th>Status</th></tr>
 {% for p in terbaru %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') }}</td><td>{{ p.buku.judul }}</td><td>{{ p.anggota.nama }}</td>

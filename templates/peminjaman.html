@@ -1,12 +1,19 @@
 {% extends "base.html" %}{% block content %}
-<div class="bar"><h2>Data Peminjaman</h2>
+<div class="bar"><h2>{{ 'Data Peminjaman' if role == 'admin' else 'Peminjaman Saya' }}</h2>
 <div><a class="btn sec" href="{{ url_for('peminjaman_export') }}">Unduh CSV</a>
 {% if role == 'admin' %}<a class="btn" href="{{ url_for('peminjaman_tambah') }}">+ Pinjam Buku</a>{% endif %}</div></div>
-<p>Filter: <a href="{{ url_for('peminjaman') }}">Semua</a> | <a href="{{ url_for('peminjaman', status='dipinjam') }}">Dipinjam</a> | <a href="{{ url_for('peminjaman', status='kembali') }}">Dikembalikan</a></p>
-<div class="table-wrap"><table><tr><th>Tgl Pinjam</th><th>Buku</th><th>Peminjam</th><th>Status</th><th>Tgl Kembali</th>{% if role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
-{% for p in data %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') }}</td><td>{{ p.buku.judul }}</td><td>{{ p.anggota.nama }}</td>
-<td class="{{ 'keluar' if p.status=='dipinjam' else 'masuk' }}">{{ p.status|capitalize }}</td>
+<p>Filter: <a href="{{ url_for('peminjaman') }}">Semua</a> | <a href="{{ url_for('peminjaman', status='diajukan') }}">Diajukan</a> | <a href="{{ url_for('peminjaman', status='dipinjam') }}">Dipinjam</a> | <a href="{{ url_for('peminjaman', status='kembali') }}">Dikembalikan</a> | <a href="{{ url_for('peminjaman', status='ditolak') }}">Ditolak</a></p>
+<div class="table-wrap"><table><tr><th>Tgl Pinjam</th><th>Buku</th>{% if role == 'admin' %}<th>Peminjam</th>{% endif %}<th>Jatuh Tempo</th><th>Status</th><th>Tgl Kembali</th><th>Denda</th><th>Aksi</th></tr>
+{% for p in data %}{% set aktif = p.status in ('dipinjam', 'kembali') %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') if aktif else '-' }}</td><td>{{ p.buku.judul }}</td>{% if role == 'admin' %}<td>{{ p.anggota.nama }}</td>{% endif %}
+<td>{{ p.jatuh_tempo.strftime('%d-%m-%Y') if aktif else '-' }}</td>
+<td class="{{ 'masuk' if p.status=='kembali' else ('keluar' if p.status in ('dipinjam','ditolak') else '') }}">{{ {'diajukan':'Menunggu persetujuan'}.get(p.status, p.status|capitalize) }}{% if p.status == 'dipinjam' and p.sisa_hari < 0 %}<br><small>Terlambat {{ -p.sisa_hari }} hari</small>{% endif %}</td>
 <td>{{ p.tgl_kembali.strftime('%d-%m-%Y') if p.tgl_kembali else '-' }}</td>
-{% if role == 'admin' %}<td>{% if p.status == 'dipinjam' %}<form class="inline" method="post" action="{{ url_for('peminjaman_kembali', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn sm">Kembalikan</button></form>{% else %}-{% endif %}</td>{% endif %}</tr>
-{% else %}<tr><td colspan="6" class="muted">Belum ada data.</td></tr>{% endfor %}</table></div>
+<td class="{{ 'keluar' if p.denda_total else '' }}">{{ p.denda_total|rupiah if p.denda_total else '-' }}</td>
+<td>{% if role == 'admin' and p.status == 'diajukan' %}
+<form class="inline" method="post" action="{{ url_for('peminjaman_setujui', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn sm">Setujui</button></form>
+<form class="inline" method="post" action="{{ url_for('peminjaman_tolak', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn red sm">Tolak</button></form>
+{% elif role == 'admin' and p.status == 'dipinjam' %}<form class="inline" method="post" action="{{ url_for('peminjaman_kembali', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn sm">Kembalikan</button></form>
+{% elif role != 'admin' and p.status == 'diajukan' %}<form class="inline" method="post" action="{{ url_for('peminjaman_batal', id=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn sec sm">Batalkan</button></form>
+{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">Belum ada data.</td></tr>{% endfor %}</table></div>
 {% endblock %}

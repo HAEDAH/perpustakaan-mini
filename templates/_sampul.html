@@ -1,0 +1,11 @@
+{# Menampilkan sampul buku. Jika belum ada file sampul, dibuat sampul otomatis dari judul. #}
+{% macro sampul(b, kelas='') %}
+{% if b.sampul %}<img class="sampul {{ kelas }}" src="{{ url_for('sampul_file', nama=b.sampul) }}" alt="Sampul {{ b.judul }}" loading="lazy">
+{% else %}<div class="sampul auto c{{ b.id % 6 }} {{ kelas }}" role="img" aria-label="Sampul {{ b.judul }}"><span>{{ b.judul }}</span><small>{{ b.penulis }}</small></div>{% endif %}
+{% endmacro %}
+{% macro kartu(b) %}
+<a class="kartu-buku" href="{{ url_for('buku_detail', id=b.id) }}">
+{{ sampul(b) }}
+<div class="info"><b>{{ b.judul }}</b><span class="muted">{{ b.penulis }}</span>
+{% if b.stok > 0 %}<em class="ada">Tersedia ({{ b.stok }})</em>{% else %}<em class="habis">Sedang dipinjam</em>{% endif %}</div></a>
+{% endmacro %}

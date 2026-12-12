@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Notifikasi Pengembalian</h2>
+<p class="muted">Pengingat muncul {{ notif_hari }} hari sebelum jatuh tempo, pada hari jatuh tempo, dan saat terlambat. Denda {{ denda_per_hari|rupiah }} per hari.</p>
+{% for n in notif %}{% set p = n.p %}
+<div class="notif {{ n.jenis }}">
+{% if n.jenis == 'telat' %}<b>Terlambat {{ -n.sisa }} hari.</b> Denda sementara {{ p.denda_total|rupiah }}.
+{% elif n.jenis == 'hari_ini' %}<b>Jatuh tempo hari ini.</b> Segera kembalikan.
+{% else %}<b>Jatuh tempo {{ n.sisa }} hari lagi</b> ({{ p.jatuh_tempo.strftime('%d-%m-%Y') }}).{% endif %}
+<br>{{ p.anggota.nama }} meminjam <i>{{ p.buku.judul }}</i> pada {{ p.tgl_pinjam.strftime('%d-%m-%Y') }}.</div>
+{% else %}<p class="muted">Tidak ada pengingat saat ini.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_sampul.html" import sampul %}
+{% block title %}{{ b.judul }} - Perpustakaan Mini{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('beranda') }}">&larr; Kembali ke beranda</a></p>
+<div class="detail">
+{{ sampul(b, 'besar') }}
+<div>
+<h1>{{ b.judul }}</h1>
+<table class="info-tabel">
+<tr><th>Penulis</th><td>{{ b.penulis }}</td></tr>
+<tr><th>Tahun terbit</th><td>{{ b.tahun }}</td></tr>
+<tr><th>Kategori</th><td>{{ b.kategori or '-' }}</td></tr>
+<tr><th>Ketersediaan</th><td>{% if b.stok > 0 %}<em class="ada">Tersedia ({{ b.stok }} eksemplar)</em>{% else %}<em class="habis">Sedang dipinjam semua</em>{% endif %}</td></tr>
+<tr><th>Sudah dipinjam</th><td>{{ n_pinjam }} kali</td></tr>
+</table>
+<h3>Deskripsi</h3>
+<p>{{ b.deskripsi or 'Belum ada deskripsi untuk buku ini.' }}</p>
+{% if role == 'admin' %}<a class="btn" href="{{ url_for('buku_edit', id=b.id) }}">Ubah data buku</a>
+{% elif not nama_user %}<p class="muted">Untuk meminjam, <a href="{{ url_for('login') }}">masuk</a> atau <a href="{{ url_for('daftar') }}">daftar</a> sebagai anggota.</p>
+{% elif saya %}<p><em class="{{ 'ada' if saya.status == 'dipinjam' else '' }}">{{ 'Sedang kamu pinjam' if saya.status == 'dipinjam' else 'Pengajuanmu menunggu persetujuan petugas' }}.</em></p>
+{% elif b.stok > 0 and session_anggota %}<form method="post" action="{{ url_for('buku_ajukan', id=b.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn">Ajukan Pinjam</button></form>
+{% elif b.stok < 1 %}<p class="muted">Stok sedang habis.</p>
+{% else %}<p class="muted">Akun ini belum terhubung ke data anggota.</p>{% endif %}
+</div></div>
+{% endblock %}

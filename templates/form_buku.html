@@ -1,9 +1,13 @@
 {% extends "base.html" %}{% block content %}
 <h2>{{ judul }}</h2>
-<form method="post" class="box"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<form method="post" class="box" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf_token }}">
 <label>Judul</label><input name="judul" value="{{ b.judul or '' }}" required>
 <label>Penulis</label><input name="penulis" value="{{ b.penulis or '' }}" required>
 <label>Tahun Terbit</label><input type="number" name="tahun" value="{{ b.tahun or '' }}" required>
+<label>Kategori</label><input name="kategori" value="{{ b.kategori or '' }}" placeholder="Contoh: Novel, Teknologi, Sains">
+<label>Deskripsi</label><textarea name="deskripsi" rows="5" maxlength="2000" placeholder="Ringkasan singkat isi buku">{{ b.deskripsi or '' }}</textarea>
+<label>Sampul (PNG, JPG, atau WEBP, maksimal 3 MB)</label><input type="file" name="sampul" accept="image/png,image/jpeg,image/webp">
+{% if b.sampul %}<p class="muted">Sampul sudah ada. Pilih file baru hanya jika ingin menggantinya.</p>{% endif %}
 <label>Stok</label><input type="number" name="stok" min="0" value="{{ b.stok if b.stok is not none else 1 }}" required>
 <p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('buku') }}">Batal</a></p></form>
 {% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+{% if not saya %}
+<h2>Akun Saya</h2><div class="flash error">Akun ini belum terhubung ke data anggota, jadi belum bisa meminjam. Hubungi admin atau daftar sebagai anggota baru.</div>
+{% else %}
+<div class="bar"><div><h2 style="margin-bottom:4px">Halo, {{ saya.nama }}</h2><span class="muted">NIM {{ saya.nim }}</span></div><a class="btn" href="{{ url_for('beranda') }}">Lihat dan pinjam buku</a></div>
+<div class="cards">
+<div class="card"><small>Sedang Dipinjam</small><b class="keluar">{{ dipinjam }}</b></div>
+<div class="card"><small>Menunggu Persetujuan</small><b>{{ diajukan }}</b></div>
+<div class="card"><small>Terlambat</small><b class="keluar">{{ telat }}</b></div>
+<div class="card"><small>Denda</small><b class="keluar">{{ denda_berjalan|rupiah }}</b></div>
+</div>
+{% if notif %}<div class="bar"><h3>Pengingat Pengembalian</h3><a class="btn sec" href="{{ url_for('notifikasi') }}">Lihat semua</a></div>
+{% for n in notif %}{% set p = n.p %}<div class="notif {{ n.jenis }}">
+{% if n.jenis == 'telat' %}<b>Terlambat {{ -n.sisa }} hari</b> - denda {{ p.denda_total|rupiah }}
+{% elif n.jenis == 'hari_ini' %}<b>Jatuh tempo hari ini</b>
+{% else %}<b>Jatuh tempo {{ n.sisa }} hari lagi</b>{% endif %} &middot; <i>{{ p.buku.judul }}</i></div>{% endfor %}{% endif %}
+<div class="bar"><h3>Riwayat Terbaru</h3><a class="btn sec" href="{{ url_for('peminjaman') }}">Lihat semua</a></div>
+<div class="table-wrap"><table><tr><th>Tanggal</th><th>Buku</th><th>Status</th></tr>
+{% for p in riwayat %}<tr><td>{{ p.tgl_pinjam.strftime('%d-%m-%Y') }}</td><td>{{ p.buku.judul }}</td><td>{{ p.status|capitalize }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">Belum ada peminjaman. Cari buku di <a href="{{ url_for('beranda') }}">beranda</a> lalu klik Ajukan Pinjam.</td></tr>{% endfor %}</table></div>
+{% endif %}
+{% endblock %}
